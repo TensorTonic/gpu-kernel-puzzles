@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these puzzles in teaching or writing, please cite them."
+title: "GPU Kernel Puzzles"
+abstract: "24 CUDA and Triton kernel programming exercises with a checker that runs on the CPU, so no GPU is needed."
+type: software
+authors:
+  - name: "TensorTonic"
+    website: "https://www.tensortonic.com"
+repository-code: "https://github.com/TensorTonic/gpu-kernel-puzzles"
+url: "https://www.tensortonic.com/study-plans/cuda-basics"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-01"
+keywords:
+  - cuda
+  - triton
+  - gpu-programming
+  - kernels
+  - exercises

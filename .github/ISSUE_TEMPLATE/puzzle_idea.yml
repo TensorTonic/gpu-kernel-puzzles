@@ -1,0 +1,17 @@
+name: Puzzle idea
+description: Suggest a kernel that should become a puzzle
+labels: [puzzle]
+body:
+  - type: input
+    id: kernel
+    attributes:
+      label: Kernel
+      placeholder: 2D convolution in CUDA
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it teaches
+    validations:
+      required: true

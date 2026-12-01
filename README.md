@@ -4,148 +4,241 @@
 
 # GPU Kernel Puzzles
 
-![Topics](https://img.shields.io/badge/topics-49-1fc16b) ![Stages](https://img.shields.io/badge/stages-7-1fc16b) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+![Puzzles](https://img.shields.io/badge/puzzles-24-1fc16b) ![CUDA](https://img.shields.io/badge/CUDA-12-1fc16b) ![Triton](https://img.shields.io/badge/Triton-12-1fc16b) ![GPU](https://img.shields.io/badge/GPU-not%20needed-0a0a0a) ![Python](https://img.shields.io/badge/python-3.9%2B-lightgrey) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
+**[Quick start](#quick-start)** · **[The puzzles](#the-puzzles)** · **[How the checker works](#how-the-checker-works-without-a-gpu)** · **[FAQ](#faq)**
 
 </div>
 
-This is a roadmap of GPU kernel puzzles built from the operations that machine learning models are made of. It covers 49 topics across seven stages, from a first vector addition to FlashAttention and kernel performance.
+GPU Kernel Puzzles is a set of 24 exercises for practicing CUDA and Triton kernel programming without a GPU. You write the kernel, run one command, and a checker on your laptop tells you which test cases pass and why the others fail.
 
-Every topic links to an explanation where one exists and to practice problems where you write the kernel in CUDA or Triton and check it against tests. The puzzles start small and get harder stage by stage, and together they cover the patterns that real ML kernels reuse.
+The puzzles are the operations that machine learning models are built from. They start with vector addition and ReLU, move through reductions, softmax, normalization and matrix multiplication, and end with a FlashAttention forward pass. Every puzzle exists in the same form on [TensorTonic](https://www.tensortonic.com/study-plans/cuda-basics), where your kernel runs on real GPUs and is timed against a reference.
 
-![The roadmap](images/roadmap.svg)
+![The checker running in a terminal](images/checker.svg)
 
 ## Table of Contents
 
+- [Quick start](#quick-start)
+- [The puzzles](#the-puzzles)
+- [What a puzzle looks like](#what-a-puzzle-looks-like)
+- [How the checker works without a GPU](#how-the-checker-works-without-a-gpu)
+- [Repository layout](#repository-layout)
 - [Who this is for](#who-this-is-for)
-- [How to use this roadmap](#how-to-use-this-roadmap)
-- [Stage 1: Threads and Elementwise Kernels](#stage-1-threads-and-elementwise-kernels)
-- [Stage 2: Reductions](#stage-2-reductions)
-- [Stage 3: Softmax and Normalization](#stage-3-softmax-and-normalization)
-- [Stage 4: Matrix Multiplication](#stage-4-matrix-multiplication)
-- [Stage 5: Convolution and Fusion](#stage-5-convolution-and-fusion)
-- [Stage 6: Attention Kernels](#stage-6-attention-kernels)
-- [Stage 7: Performance](#stage-7-performance)
-- [What's next](#whats-next)
+- [FAQ](#faq)
+- [Where to go next](#where-to-go-next)
+- [Contributing](#contributing)
+
+## Quick start
+
+You need Python 3.9 or newer and a C++ compiler (clang or g++) for the CUDA puzzles. You do not need an NVIDIA GPU, the CUDA toolkit or a Triton install.
+
+```bash
+git clone https://github.com/TensorTonic/gpu-kernel-puzzles.git
+cd gpu-kernel-puzzles
+pip install -r requirements.txt
+```
+
+See every puzzle and your progress:
+
+```bash
+python3 check.py
+```
+
+Open `triton/01_vector_add/kernel.py` or `cuda/01_vector_add/kernel.cu`, fill in the kernel, and check it:
+
+```bash
+python3 check.py triton 01
+python3 check.py cuda 01
+```
+
+| Command | What it does |
+| --- | --- |
+| `python3 check.py` | Runs all 24 puzzles and prints PASS, FAIL or TODO for each |
+| `python3 check.py cuda` | Runs the 12 CUDA puzzles |
+| `python3 check.py triton 07` | Runs one puzzle and prints every test case |
+| `python3 check.py list` | Lists the puzzles |
+| `python3 check.py --solutions` | Checks the reference solutions that ship with stage 1 |
+
+## The puzzles
+
+![Five stages, 24 puzzles](images/roadmap.svg)
+
+Each row is one puzzle. The Open column goes to the puzzle folder in this repository, and the last column goes to the same kernel on TensorTonic, where it is timed on real GPUs.
+
+### Stage 1: Elementwise kernels
+
+Every kernel starts by working out which element each thread or program owns. These puzzles cover indexing, bounds checks and masks, and they ship with reference solutions.
+
+| Puzzle | Language | Open | Run it on a real GPU |
+| --- | --- | --- | --- |
+| Vector addition | CUDA | [cuda/01_vector_add](cuda/01_vector_add) | [TensorTonic problem](https://www.tensortonic.com/problems/vector-addition) |
+| ReLU | CUDA | [cuda/02_relu](cuda/02_relu) | [TensorTonic problem](https://www.tensortonic.com/problems/relu) |
+| Exact GELU | CUDA | [cuda/03_gelu](cuda/03_gelu) | [TensorTonic problem](https://www.tensortonic.com/problems/cuda-gelu) |
+| Vector addition | Triton | [triton/01_vector_add](triton/01_vector_add) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-vector-addition) |
+| ReLU | Triton | [triton/02_relu](triton/02_relu) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-relu) |
+| GELU | Triton | [triton/03_gelu](triton/03_gelu) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-gelu) |
+
+### Stage 2: Reductions
+
+A reduction turns many values into one, so threads have to cooperate. You will write tree reductions in shared memory in CUDA and blocked reductions in Triton.
+
+| Puzzle | Language | Open | Run it on a real GPU |
+| --- | --- | --- | --- |
+| Sum of an array | CUDA | [cuda/04_sum](cuda/04_sum) | [TensorTonic problem](https://www.tensortonic.com/problems/sum-of-array) |
+| Max of an array | CUDA | [cuda/05_max](cuda/05_max) | [TensorTonic problem](https://www.tensortonic.com/problems/max-of-array) |
+| Multi-block dot product | CUDA | [cuda/06_dot_product](cuda/06_dot_product) | [TensorTonic problem](https://www.tensortonic.com/problems/cuda-dot-product) |
+| Sum reduction | Triton | [triton/04_sum](triton/04_sum) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-sum) |
+| Max reduction | Triton | [triton/05_max](triton/05_max) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-max) |
+| L2 norm | Triton | [triton/06_l2_norm](triton/06_l2_norm) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-l2-norm) |
+
+### Stage 3: Softmax and normalization
+
+These kernels run one reduction per row and then rescale the row. The test cases include logits near 1000, so a softmax that skips the max subtraction returns NaN and fails.
+
+| Puzzle | Language | Open | Run it on a real GPU |
+| --- | --- | --- | --- |
+| Row-wise softmax | CUDA | [cuda/07_softmax](cuda/07_softmax) | [TensorTonic problem](https://www.tensortonic.com/problems/softmax) |
+| Layer normalization | CUDA | [cuda/08_layer_norm](cuda/08_layer_norm) | [TensorTonic problem](https://www.tensortonic.com/problems/layer-norm) |
+| Fused row-wise softmax | Triton | [triton/07_softmax](triton/07_softmax) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-fused-softmax) |
+| RMSNorm | Triton | [triton/08_rms_norm](triton/08_rms_norm) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-rmsnorm) |
+
+### Stage 4: Matrix multiplication
+
+Matrix multiplication is where most of the compute in a neural network goes. This stage goes from a transpose on a 2D grid to shared-memory tiles in CUDA, and from block matmul to a fused linear layer in Triton.
+
+| Puzzle | Language | Open | Run it on a real GPU |
+| --- | --- | --- | --- |
+| Matrix transpose | CUDA | [cuda/09_transpose](cuda/09_transpose) | [TensorTonic problem](https://www.tensortonic.com/problems/cuda-matrix-transpose) |
+| Matrix multiplication | CUDA | [cuda/10_matmul](cuda/10_matmul) | [TensorTonic problem](https://www.tensortonic.com/problems/matrix-multiplication) |
+| Tiled matrix multiplication | CUDA | [cuda/11_tiled_matmul](cuda/11_tiled_matmul) | [TensorTonic problem](https://www.tensortonic.com/problems/tiled-matmul) |
+| Tiled matrix multiplication | Triton | [triton/09_matmul](triton/09_matmul) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-matmul) |
+| Fused matmul, bias and ReLU | Triton | [triton/10_fused_linear_relu](triton/10_fused_linear_relu) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-fused-matmul-bias-relu) |
+
+### Stage 5: Attention
+
+Attention reuses everything from the earlier stages. The CUDA puzzle is scaled dot-product attention, and the Triton puzzles build up to the FlashAttention forward pass, which never stores the full score matrix.
+
+| Puzzle | Language | Open | Run it on a real GPU |
+| --- | --- | --- | --- |
+| Scaled dot-product attention | CUDA | [cuda/12_attention](cuda/12_attention) | [TensorTonic problem](https://www.tensortonic.com/problems/scaled-dot-product-attention) |
+| Online softmax | Triton | [triton/11_online_softmax](triton/11_online_softmax) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-online-softmax) |
+| FlashAttention forward | Triton | [triton/12_flash_attention](triton/12_flash_attention) | [TensorTonic problem](https://www.tensortonic.com/problems/triton-flash-attention-fwd) |
+
+The 24 puzzles are a starting set. [docs/all-kernel-topics.md](docs/all-kernel-topics.md) lists 49 kernel topics with reading and practice links for each, including convolutions, split-K matmul, autotuning and memory coalescing.
+
+## What a puzzle looks like
+
+Every puzzle folder holds three files. `README.md` states the task, `tests.py` holds the test cases, and `kernel.cu` or `kernel.py` is the file you edit. This is the CUDA starter for the first puzzle:
+
+```cuda
+__global__ void add_kernel(const float* a, const float* b, float* out, int n) {
+  // TODO: this kernel has a bug. Run the checker to find it.
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  out[i] = a[i] + b[i];
+}
+
+extern "C" void solve(const float* a, const float* b, float* out, int n) {
+  int threads = 256;
+  int blocks = (n + threads - 1) / threads;
+  add_kernel<<<blocks, threads>>>(a, b, out, n);
+}
+```
+
+It compiles and runs, and it has the most common bug in GPU programming. The last block has more threads than there are elements left, so those threads write past the end of the array. The checker reports it:
+
+```text
+cuda/01_vector_add  Vector addition
+  FAIL  n = 1 (a single element)
+        wrote outside the output buffer. Check the bounds test, for example if (i < n).
+  FAIL  n = 1000 (not a multiple of the block size)
+        wrote outside the output buffer. Check the bounds test, for example if (i < n).
+  PASS  n = 4096 (several full blocks)   [4096 threads]
+  1 of 4 cases passed
+```
+
+The Triton version of the same puzzle fails for the same reason, and the checker names the tensor and the index that was read out of bounds.
+
+## How the checker works without a GPU
+
+![How the checker runs a kernel without a GPU](images/how-it-works.svg)
+
+The checker runs your real kernel source on the CPU. Nothing is rewritten by hand and nothing is mocked per puzzle.
+
+For CUDA, your `kernel.cu` is compiled as C++ with a small header that supplies `threadIdx`, `blockIdx`, `blockDim`, `gridDim`, `__shared__`, `__syncthreads`, the atomics and the `<<<grid, block>>>` launch. The kernel body runs once for every thread of every block. When a kernel calls `__syncthreads`, each GPU thread becomes a real CPU thread and the barrier is a real barrier, so shared-memory tiles and tree reductions behave as they do on a GPU.
+
+For Triton, the checker provides the `triton` and `triton.language` modules backed by NumPy. Your `@triton.jit` function runs once per program in the launch grid. Every `tl.load` and `tl.store` is bounds-checked, and block shapes must be powers of two, as they must be in Triton.
+
+Memory is guarded on both sides. Output buffers start filled with a sentinel so untouched elements are reported, canaries around each buffer catch writes past the end, and inputs are compared after the run.
+
+The checker tests correctness and says nothing about speed. A kernel that passes here can still be slow on a GPU, and a CUDA kernel with a data race between threads that never synchronize can pass here and fail on real hardware. Timing, races and real memory behavior are what the same problem on TensorTonic checks, on GPUs from a T4 to an H200. The details are in [docs/how-the-checker-works.md](docs/how-the-checker-works.md).
+
+## Repository layout
+
+```text
+gpu-kernel-puzzles/
+├── check.py                  the one command you run
+├── cuda/                     12 CUDA puzzles
+│   └── 01_vector_add/
+│       ├── README.md         the task, the cases and a hint
+│       ├── kernel.cu         the file you edit
+│       └── tests.py          the test cases
+├── triton/                   12 Triton puzzles, same layout with kernel.py
+├── solutions/                reference solutions for stage 1
+├── checker/
+│   ├── cuda_cpu/             the header and build step that run CUDA on a CPU
+│   ├── triton_cpu/           the NumPy stand-in for triton and triton.language
+│   ├── run_one.py            runs one puzzle with guarded memory
+│   └── cli.py                the command line
+├── docs/
+│   ├── how-the-checker-works.md
+│   ├── cuda-cheatsheet.md
+│   ├── triton-cheatsheet.md
+│   ├── faq.md
+│   └── all-kernel-topics.md  49 topics with reading and practice links
+└── images/
+```
 
 ## Who this is for
 
-This roadmap is for anyone who uses PyTorch and wants to know what happens on the GPU when a layer runs.
+These puzzles are for anyone who uses PyTorch and wants to know what happens on the GPU when a layer runs.
 
-- If you are a **student**, go through the stages in order and solve at least one puzzle per topic.
-- If you are **preparing for interviews**, the reductions, softmax, matrix multiplication and performance stages cover most of the kernel questions that come up.
-- If you already **work in ML**, use the tables as a checklist and start with the kernels you have only ever called from a library.
+- If you are a **student**, do the stages in order and solve each puzzle in both languages.
+- If you are **preparing for interviews** for inference, GPU performance or ML systems roles, the reductions, softmax, tiled matmul and attention puzzles cover most of the kernel questions that come up. The [CUDA interview questions](https://www.tensortonic.com/guides/cuda-interview-questions) guide lists them.
+- If you already **work in ML**, start with the kernels you have only ever called from a library.
 
-You need Python and a little C. You do not need your own GPU, because the practice problems run your kernel on GPU hardware and compare it against a reference.
+You need Python and a little C. The two cheat sheets, [docs/cuda-cheatsheet.md](docs/cuda-cheatsheet.md) and [docs/triton-cheatsheet.md](docs/triton-cheatsheet.md), cover the syntax the puzzles use.
 
-## How to use this roadmap
+## FAQ
 
-Each stage builds on the ones before it. Reductions reuse the indexing from the first stage, softmax and normalization are built from reductions, and attention combines tiled matrix multiplication with an online softmax.
+### Can I learn CUDA without an NVIDIA GPU?
 
-For each topic, read the explanation first, then solve one or two of the puzzles. Most topics have a CUDA and a Triton version, and writing both is a good way to see what Triton handles for you. Topics without a read link are covered well enough by the problem statement itself.
+Yes. The indexing, bounds, shared memory and synchronization that make up most of CUDA programming can be practiced on any laptop with this repository, because the checker runs your kernel source on the CPU. When you want real timings, the same kernels run on real GPUs in the browser on [TensorTonic](https://www.tensortonic.com/study-plans/cuda-basics), so you still do not need your own hardware.
 
-## Stage 1: Threads and Elementwise Kernels
+### Do I need to install the CUDA toolkit or Triton?
 
-Every kernel starts by working out which element each thread owns. This stage covers thread and block indexing, bounds checks and 2D grids, then applies them to the activation functions and dropout that run after nearly every layer.
+No. You need Python, NumPy, PyTorch (the CPU build is enough) and a C++ compiler. The checker supplies its own stand-ins for both.
 
-| Topic | Read | Practice |
-| --- | --- | --- |
-| Thread and block indexing | [How to Learn CUDA: From C to Fused Kernels](https://www.tensortonic.com/guides/how-to-learn-cuda) | [Vector Addition as a CUDA Kernel](https://www.tensortonic.com/problems/vector-addition), [Vector Addition in Triton](https://www.tensortonic.com/problems/triton-vector-addition) |
-| Bounds checks and masks | [CUDA Practice Problems: A Learning Path](https://www.tensortonic.com/guides/cuda-practice-problems) | [Vector Subtraction as a CUDA Kernel](https://www.tensortonic.com/problems/vector-subtract), [Masked Triton GELU Kernel](https://www.tensortonic.com/problems/cs336-l06-triton-masked-gelu) |
-| 2D grids | | [Matrix Addition as a CUDA Kernel](https://www.tensortonic.com/problems/matrix-addition), [Hadamard Product as a CUDA Kernel](https://www.tensortonic.com/problems/hadamard-product) |
-| ReLU and Leaky ReLU | | [ReLU as a CUDA Kernel](https://www.tensortonic.com/problems/relu), [ReLU in Triton](https://www.tensortonic.com/problems/triton-relu) |
-| Sigmoid and tanh | | [Sigmoid as a CUDA Kernel](https://www.tensortonic.com/problems/sigmoid), [Tanh as a CUDA Kernel](https://www.tensortonic.com/problems/tanh) |
-| GELU | | [Exact GELU as a CUDA Kernel](https://www.tensortonic.com/problems/cuda-gelu), [GELU in Triton](https://www.tensortonic.com/problems/triton-gelu) |
-| SiLU | | [Swish (SiLU) as a CUDA Kernel](https://www.tensortonic.com/problems/swish), [SiLU in Triton](https://www.tensortonic.com/problems/triton-silu) |
-| Dropout | | [Dropout as a CUDA Kernel](https://www.tensortonic.com/problems/dropout), [Dropout (Inverted Scaling) in Triton](https://www.tensortonic.com/problems/triton-dropout) |
+### Should I start with CUDA or Triton?
 
-## Stage 2: Reductions
+Start with CUDA if you want to see threads, blocks and shared memory directly. Start with Triton if you write PyTorch every day and want to get to fused kernels quickly. Doing each puzzle in both shows what Triton handles for you. The guides on [how to learn CUDA](https://www.tensortonic.com/guides/how-to-learn-cuda) and [how to learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton) go deeper on the order.
 
-A reduction turns many values into one, so threads have to cooperate instead of working alone. This stage starts with a parallel sum and builds up to multi-block reductions, norms and statistics that later kernels depend on.
+### Does a PASS mean my kernel is fast?
 
-| Topic | Read | Practice |
-| --- | --- | --- |
-| Parallel sum | [CUDA Interview Questions for ML Engineers](https://www.tensortonic.com/guides/cuda-interview-questions) | [Sum of Array as a CUDA Kernel](https://www.tensortonic.com/problems/sum-of-array), [Vector Sum Reduction in Triton](https://www.tensortonic.com/problems/triton-sum) |
-| Max and min | | [Max of Array as a CUDA Kernel](https://www.tensortonic.com/problems/max-of-array), [Vector Max Reduction in Triton](https://www.tensortonic.com/problems/triton-max) |
-| Argmax and argmin | | [Argmax as a CUDA Kernel](https://www.tensortonic.com/problems/argmax), [Argmin as a CUDA Kernel](https://www.tensortonic.com/problems/argmin) |
-| Multi-block dot product | [Dot Product and Vector Norms: L1, L2 and Cosine](https://www.tensortonic.com/ml-math/linear-algebra/dot-norm) | [CUDA Dot Product: Multi-Block Reduction](https://www.tensortonic.com/problems/cuda-dot-product) |
-| Vector norms | [Dot Product and Vector Norms: L1, L2 and Cosine](https://www.tensortonic.com/ml-math/linear-algebra/dot-norm) | [L2 Vector Norm in Triton](https://www.tensortonic.com/problems/triton-l2-norm), [L2 Normalization as a CUDA Kernel](https://www.tensortonic.com/problems/l2-normalize) |
-| L1 normalization | | [L1 Normalization as a CUDA Kernel](https://www.tensortonic.com/problems/l1-normalize) |
-| Cosine similarity | [Dot Product and Vector Norms: L1, L2 and Cosine](https://www.tensortonic.com/ml-math/linear-algebra/dot-norm) | [Cosine Similarity as a CUDA Kernel](https://www.tensortonic.com/problems/cuda-cosine-similarity) |
-| Mean and variance | | [Mean and Variance as a CUDA Kernel](https://www.tensortonic.com/problems/mean-variance), [Single-Pass Mean and Variance in Triton](https://www.tensortonic.com/problems/triton-mean-variance) |
+No. A PASS means the kernel is correct on every test case. Speed depends on memory access patterns, occupancy and fusion, and you can only measure those on a GPU.
 
-## Stage 3: Softmax and Normalization
+### Where are the solutions?
 
-Softmax and normalization layers run one reduction per row and then rescale that row. Getting them right means handling numerical stability, and getting them fast means reading each row from memory as few times as possible.
+Stage 1 has reference solutions in [solutions/](solutions). For the later puzzles, each puzzle README has a hint, and the linked TensorTonic problem has the full explanation.
 
-| Topic | Read | Practice |
-| --- | --- | --- |
-| Stable softmax | | [Softmax as a CUDA Kernel](https://www.tensortonic.com/problems/softmax), [Fused Row-Wise Softmax in Triton](https://www.tensortonic.com/problems/triton-fused-softmax) |
-| Row-wise LogSumExp | | [Row-Wise LogSumExp in Triton](https://www.tensortonic.com/problems/triton-logsumexp), [Tiled Triton Row Sum](https://www.tensortonic.com/problems/cs336-l06-triton-tiled-row-sum) |
-| Online softmax | [FlashAttention Explained: Tiling and Memory](https://www.tensortonic.com/llm-internals/flash-attention) | [Online Softmax Kernel in Triton](https://www.tensortonic.com/problems/triton-online-softmax) |
-| Cross-entropy loss | [Cross-Entropy Loss: Formula and BCE vs MSE](https://www.tensortonic.com/ml-math/information-theory/cross-entropy) | [Cross-Entropy Loss as a CUDA Kernel](https://www.tensortonic.com/problems/cross-entropy), [Cross Entropy Loss (Mean Reduction) in Triton](https://www.tensortonic.com/problems/triton-cross-entropy) |
-| Layer normalization | | [Layer Normalization as a CUDA Kernel](https://www.tensortonic.com/problems/layer-norm), [LayerNorm Forward in Triton](https://www.tensortonic.com/problems/triton-layernorm) |
-| RMS normalization | | [RMS Normalization as a CUDA Kernel](https://www.tensortonic.com/problems/rms-norm), [RMSNorm Forward in Triton](https://www.tensortonic.com/problems/triton-rmsnorm) |
-| LayerNorm backward | | [LayerNorm Backward in Triton](https://www.tensortonic.com/problems/triton-layernorm-backward) |
+More questions are answered in [docs/faq.md](docs/faq.md).
 
-## Stage 4: Matrix Multiplication
+## Where to go next
 
-Matrix multiplication is where most of the compute in a neural network goes. This stage moves from transposes and matrix-vector products to a naive matmul, then to shared-memory tiling and the launch tricks used in production Triton kernels.
+Once these puzzles pass, the [CUDA Kernels](https://www.tensortonic.com/study-plans/cuda-basics) and [Triton Kernels](https://www.tensortonic.com/study-plans/triton-basics) study plans continue with more kernels in a set order, each timed on real GPUs. The [CUDA practice problems](https://www.tensortonic.com/guides/cuda-practice-problems) guide lays out a learning path, the [Inference Engineering](https://www.tensortonic.com/guides/inference-engineering) guide shows where these kernels fit in serving large language models, and [Write FlashAttention Step by Step](https://www.tensortonic.com/projects/flash-attention-from-scratch) turns the last puzzle into a full project.
 
-| Topic | Read | Practice |
-| --- | --- | --- |
-| Matrix transpose | | [Matrix Transpose as a CUDA Kernel](https://www.tensortonic.com/problems/cuda-matrix-transpose), [Tiled Transpose in Triton](https://www.tensortonic.com/problems/triton-transpose) |
-| Outer product | [Matrix Multiplication for Deep Learning](https://www.tensortonic.com/ml-math/linear-algebra/matrix-multiplication) | [Outer Product as a CUDA Kernel](https://www.tensortonic.com/problems/outer-product) |
-| Matrix-vector product | | [Matrix-Vector Multiplication as a CUDA Kernel](https://www.tensortonic.com/problems/gemv), [GEMV: Matrix Vector Product in Triton](https://www.tensortonic.com/problems/triton-gemv) |
-| Naive matrix multiplication | [Matrix Multiplication for Deep Learning](https://www.tensortonic.com/ml-math/linear-algebra/matrix-multiplication) | [Matrix Multiplication as a CUDA Kernel](https://www.tensortonic.com/problems/matrix-multiplication) |
-| Shared-memory tiling | [How to Learn CUDA: From C to Fused Kernels](https://www.tensortonic.com/guides/how-to-learn-cuda) | [Tiled Matrix Multiplication as a CUDA Kernel](https://www.tensortonic.com/problems/tiled-matmul), [Tiled Matrix Multiplication in Triton](https://www.tensortonic.com/problems/triton-matmul) |
-| Block pointers | | [Block-Pointer Matmul in Triton](https://www.tensortonic.com/problems/triton-block-pointer-matmul) |
-| Grouped launch order | | [Grouped Program-ID Matmul in Triton](https://www.tensortonic.com/problems/triton-grouped-matmul) |
-| Split-K | | [Split-K Matmul in Triton](https://www.tensortonic.com/problems/triton-split-k-matmul) |
-| Autotuning | | [Autotuned Matrix Multiplication in Triton](https://www.tensortonic.com/problems/triton-matmul-autotune) |
+## Contributing
 
-## Stage 5: Convolution and Fusion
-
-Convolutions slide a small filter over an input, which makes them a good exercise in reusing neighbouring data. Fusion combines several operations into one kernel so that intermediate results never go back to global memory.
-
-| Topic | Read | Practice |
-| --- | --- | --- |
-| 1D convolution | | [1D Convolution as a CUDA Kernel](https://www.tensortonic.com/problems/conv-1d) |
-| 2D convolution | | [2D Convolution as a CUDA Kernel](https://www.tensortonic.com/problems/conv-2d) |
-| 3D convolution | | [3D Convolution as a CUDA Kernel](https://www.tensortonic.com/problems/conv-3d) |
-| Max pooling | | [Max Pool 2D as a CUDA Kernel](https://www.tensortonic.com/problems/max-pool-2d) |
-| Fused multiply-add | [How to Learn CUDA: From C to Fused Kernels](https://www.tensortonic.com/guides/how-to-learn-cuda) | [Fused Multiply-Add in Triton](https://www.tensortonic.com/problems/triton-fused-multiply-add) |
-| Fused matmul, bias and ReLU | | [Fused Matmul + Bias + ReLU in Triton](https://www.tensortonic.com/problems/triton-fused-matmul-bias-relu), [Fused Tiled Matmul and ReLU](https://www.tensortonic.com/problems/cs336-l06-triton-matmul-relu) |
-
-## Stage 6: Attention Kernels
-
-Attention is the kernel that matters most for transformers, and it reuses almost everything from the earlier stages. This stage covers plain scaled dot-product attention, rotary embeddings and the KV cache, then the blockwise softmax that lets FlashAttention avoid storing the full score matrix.
-
-| Topic | Read | Practice |
-| --- | --- | --- |
-| Scaled dot-product attention | [Attention in LLMs: Queries, Keys and Values Explained](https://www.tensortonic.com/llm-internals/attention-mechanism) | [Scaled Dot-Product Attention in CUDA](https://www.tensortonic.com/problems/scaled-dot-product-attention), [Scaled Dot-Product Attention in Triton](https://www.tensortonic.com/problems/triton-scaled-dot-product-attention) |
-| Rotary position embedding | [RoPE: Rotary Position Embedding Explained](https://www.tensortonic.com/llm-internals/rope) | [Rotary Position Embedding in Triton](https://www.tensortonic.com/problems/triton-rope) |
-| KV cache append | [KV Cache in LLMs: How It Makes Inference Fast](https://www.tensortonic.com/llm-internals/kv-cache) | [KV Cache Append in Triton](https://www.tensortonic.com/problems/triton-kv-append) |
-| Blockwise online softmax | [FlashAttention Explained: Tiling and Memory](https://www.tensortonic.com/llm-internals/flash-attention) | [Blockwise Online Softmax](https://www.tensortonic.com/problems/cs336-l05-blockwise-online-softmax) |
-| FlashAttention forward | [Write FlashAttention Step by Step](https://www.tensortonic.com/projects/flash-attention-from-scratch) | [FlashAttention Forward Kernel in Triton](https://www.tensortonic.com/problems/triton-flash-attention-fwd) |
-
-## Stage 7: Performance
-
-A kernel that passes its tests can still be slow. This stage covers the memory access patterns, occupancy limits and measurements that explain why one correct kernel runs many times faster than another.
-
-| Topic | Read | Practice |
-| --- | --- | --- |
-| Global memory coalescing | [How to Learn CUDA: From C to Fused Kernels](https://www.tensortonic.com/guides/how-to-learn-cuda) | [Global-Memory Coalescing Counter](https://www.tensortonic.com/problems/cs336-l05-global-memory-coalescing) |
-| Shared memory bank conflicts | [CUDA Interview Questions for ML Engineers](https://www.tensortonic.com/guides/cuda-interview-questions) | [Shared-Memory Bank Conflict Analyzer](https://www.tensortonic.com/problems/cs336-l05-shared-memory-bank-conflicts) |
-| Occupancy | [CUDA Interview Questions for ML Engineers](https://www.tensortonic.com/guides/cuda-interview-questions) | [GPU Occupancy Calculator](https://www.tensortonic.com/problems/cs336-l05-gpu-occupancy-calculator) |
-| Vectorized loads | | [Vectorized Vector Add in Triton](https://www.tensortonic.com/problems/triton-vectorized-load) |
-| Kernel timeline utilization | | [Measure Kernel Timeline Utilization](https://www.tensortonic.com/problems/cs336-l18-kernel-timeline-utilization) |
-| Benchmarking a kernel | [CUDA Practice Problems: A Learning Path](https://www.tensortonic.com/guides/cuda-practice-problems) | |
-
-## What's next
-
-Once these puzzles feel familiar, the [CUDA Kernels](https://www.tensortonic.com/study-plans/cuda-basics) and [Triton Kernels](https://www.tensortonic.com/study-plans/triton-basics) study plans put the same problems in a set order. The [Inference Engineering](https://www.tensortonic.com/guides/inference-engineering) guide shows where these kernels fit in serving large language models, and the [ML Systems and GPU Programming](https://www.tensortonic.com/projects/sheets/ml-systems-gpu-programming) projects take them into full builds.
-
-If you enjoyed the Triton versions of these puzzles most, the [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton) guide explains how to keep learning Triton after the first few kernels.
+Bug reports and new puzzles are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how a puzzle is structured and how to test one.
 
 ## License
 

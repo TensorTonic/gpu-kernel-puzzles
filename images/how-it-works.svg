@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360">
+<rect x="0.5" y="0.5" width="1279" height="359" rx="16" fill="#ffffff" stroke="#e5e5e5"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00753e"/></marker></defs>
+<g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="40" y="40" font-size="15" fill="#737373" letter-spacing="2">HOW THE CHECKER RUNS A KERNEL WITHOUT A GPU</text>
+<rect x="40" y="66" width="270" height="254" rx="12" fill="#fafafa" stroke="#e5e5e5"/>
+<circle cx="70" cy="98" r="14" fill="#00ff88"/><text x="70" y="104" font-size="16" font-weight="700" fill="#0a0a0a" text-anchor="middle">1</text>
+<text x="94" y="96" font-size="19" font-weight="700" fill="#0a0a0a">Your kernel</text><text x="94" y="116" font-size="13" fill="#737373">kernel.cu or kernel.py</text>
+<rect x="56" y="138" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="68" y="159" font-size="13.5" fill="#262626" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">__global__ void k(...)</text>
+<rect x="56" y="178" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="68" y="199" font-size="13.5" fill="#262626" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">k&lt;&lt;&lt;grid, block&gt;&gt;&gt;(...)</text>
+<rect x="56" y="218" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="68" y="239" font-size="13.5" fill="#262626" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">@triton.jit</text>
+<rect x="56" y="258" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="68" y="279" font-size="13.5" fill="#262626" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">k[grid](...)</text>
+<line x1="316" y1="193" x2="340" y2="193" stroke="#00753e" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="350" y="66" width="270" height="254" rx="12" fill="#fafafa" stroke="#e5e5e5"/>
+<circle cx="380" cy="98" r="14" fill="#00ff88"/><text x="380" y="104" font-size="16" font-weight="700" fill="#0a0a0a" text-anchor="middle">2</text>
+<text x="404" y="96" font-size="19" font-weight="700" fill="#0a0a0a">CPU stand-in</text><text x="404" y="116" font-size="13" fill="#737373">same code, no GPU</text>
+<rect x="366" y="138" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="378" y="159" font-size="13.5" fill="#262626">every block, every thread</text>
+<rect x="366" y="178" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="378" y="199" font-size="13.5" fill="#262626">real barriers at __syncthreads</text>
+<rect x="366" y="218" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="378" y="239" font-size="13.5" fill="#262626">every Triton program</text>
+<rect x="366" y="258" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="378" y="279" font-size="13.5" fill="#262626">loads and stores bounds-checked</text>
+<line x1="626" y1="193" x2="650" y2="193" stroke="#00753e" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="66" width="270" height="254" rx="12" fill="#fafafa" stroke="#e5e5e5"/>
+<circle cx="690" cy="98" r="14" fill="#00ff88"/><text x="690" y="104" font-size="16" font-weight="700" fill="#0a0a0a" text-anchor="middle">3</text>
+<text x="714" y="96" font-size="19" font-weight="700" fill="#0a0a0a">Guarded memory</text><text x="714" y="116" font-size="13" fill="#737373">catches silent bugs</text>
+<rect x="676" y="138" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="688" y="159" font-size="13.5" fill="#262626">canaries around each buffer</text>
+<rect x="676" y="178" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="688" y="199" font-size="13.5" fill="#262626">outputs start as a sentinel</text>
+<rect x="676" y="218" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="688" y="239" font-size="13.5" fill="#262626">inputs compared after the run</text>
+<rect x="676" y="258" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="688" y="279" font-size="13.5" fill="#262626">first wrong index reported</text>
+<line x1="936" y1="193" x2="960" y2="193" stroke="#00753e" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="970" y="66" width="270" height="254" rx="12" fill="#fafafa" stroke="#e5e5e5"/>
+<circle cx="1000" cy="98" r="14" fill="#00ff88"/><text x="1000" y="104" font-size="16" font-weight="700" fill="#0a0a0a" text-anchor="middle">4</text>
+<text x="1024" y="96" font-size="19" font-weight="700" fill="#0a0a0a">Verdict</text><text x="1024" y="116" font-size="13" fill="#737373">per test case</text>
+<rect x="986" y="138" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="998" y="159" font-size="13.5" fill="#262626">PASS</text>
+<rect x="986" y="178" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="998" y="199" font-size="13.5" fill="#262626">FAIL + reason</text>
+<rect x="986" y="218" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="998" y="239" font-size="13.5" fill="#262626">then: real GPU timing</text>
+<rect x="986" y="258" width="238" height="32" rx="7" fill="#ffffff" stroke="#e5e5e5"/><text x="998" y="279" font-size="13.5" fill="#262626">on tensortonic.com</text>
+</g></svg>

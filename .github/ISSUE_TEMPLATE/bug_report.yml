@@ -1,0 +1,27 @@
+name: Bug report
+description: The checker accepted a wrong kernel, rejected a correct one, or crashed
+labels: [bug]
+body:
+  - type: input
+    id: puzzle
+    attributes:
+      label: Puzzle
+      placeholder: cuda/04_sum
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Command and output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: kernel
+    attributes:
+      label: Your kernel
+      render: text
+  - type: input
+    id: system
+    attributes:
+      label: Operating system, Python version and compiler

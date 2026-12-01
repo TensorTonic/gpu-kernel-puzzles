@@ -153,7 +153,7 @@
   </g>
   <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="80" y="210" font-size="64" font-weight="700" fill="#0a0a0a">GPU Kernel Puzzles</text>
-    <text x="80" y="262" font-size="24" fill="#525252">CUDA and Triton kernels for ML, with practice problems</text>
+    <text x="80" y="262" font-size="24" fill="#525252">24 CUDA and Triton exercises with a checker. No GPU needed.</text>
     <rect x="80" y="304" width="380" height="40" rx="20" fill="#00753e"/>
     <text x="270" y="330" font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle">tensortonic.com/study-plans/cuda-basics</text>
   </g>
