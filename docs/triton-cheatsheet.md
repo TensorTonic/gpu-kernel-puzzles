@@ -1,6 +1,6 @@
 # Triton cheat sheet for the puzzles
 
-This page covers the Triton API the puzzles use. The guide on [how to learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton) explains the ideas behind it.
+This page covers the Triton API the puzzles use. The guide on [how to learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) explains the ideas behind it.
 
 ## The shape of a solution
 
@@ -68,4 +68,4 @@ The checker calls `solve` with PyTorch tensors. One program handles one block of
 | Subtract the row max before `tl.exp` | Logits near 1000 overflow otherwise |
 | Write every output element | Outputs start as a sentinel, and untouched elements fail |
 
-More practice in a set order is in the [Triton Kernels study plan](https://www.tensortonic.com/study-plans/triton-basics).
+More practice in a set order is in the [Triton Kernels study plan](https://www.tensortonic.com/study-plans/triton-basics?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

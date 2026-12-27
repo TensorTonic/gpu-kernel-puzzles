@@ -36,4 +36,4 @@ Keep a block shaped running maximum, fold each loaded block into it with `tl.max
 `python3 check.py triton 05`
 
 ## Next
-The same kernel is on TensorTonic as [Vector Max Reduction in Triton](https://www.tensortonic.com/problems/triton-max), where it is timed on real GPUs. The other reduction kernels are collected in the [Triton Kernels](https://www.tensortonic.com/study-plans/triton-basics) study plan.
+The same kernel is on TensorTonic as [Vector Max Reduction in Triton](https://www.tensortonic.com/problems/triton-max?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. The other reduction kernels are collected in the [Triton Kernels](https://www.tensortonic.com/study-plans/triton-basics?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) study plan.

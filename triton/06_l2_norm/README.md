@@ -38,4 +38,4 @@ This is the sum puzzle with `x * x` in place of `x` and one `tl.sqrt` before the
 `python3 check.py triton 06`
 
 ## Next
-The same kernel is on TensorTonic as [L2 Vector Norm in Triton](https://www.tensortonic.com/problems/triton-l2-norm), where it is timed on real GPUs. [Dot Product and Vector Norms: L1, L2 and Cosine](https://www.tensortonic.com/ml-math/linear-algebra/dot-norm) explains what the norm measures.
+The same kernel is on TensorTonic as [L2 Vector Norm in Triton](https://www.tensortonic.com/problems/triton-l2-norm?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. [Dot Product and Vector Norms: L1, L2 and Cosine](https://www.tensortonic.com/ml-math/linear-algebra/dot-norm?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) explains what the norm measures.

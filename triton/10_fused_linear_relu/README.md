@@ -40,4 +40,4 @@ Start from your solution to puzzle 09. The new work is one masked load for the b
 `python3 check.py triton 10`
 
 ## Next
-The same kernel is on TensorTonic as [Fused Matmul + Bias + ReLU in Triton](https://www.tensortonic.com/problems/triton-fused-matmul-bias-relu), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton) discusses why fused kernels are worth writing.
+The same kernel is on TensorTonic as [Fused Matmul + Bias + ReLU in Triton](https://www.tensortonic.com/problems/triton-fused-matmul-bias-relu?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) discusses why fused kernels are worth writing.

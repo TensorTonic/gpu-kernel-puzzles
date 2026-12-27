@@ -45,4 +45,4 @@ Keep the bounds test away from the top of the kernel. A thread that returns earl
 
 ## Next
 
-The same kernel is timed on real GPUs at [Tiled matrix multiplication on TensorTonic](https://www.tensortonic.com/problems/tiled-matmul). Tiling and shared memory come up often in [CUDA interview questions](https://www.tensortonic.com/guides/cuda-interview-questions).
+The same kernel is timed on real GPUs at [Tiled matrix multiplication on TensorTonic](https://www.tensortonic.com/problems/tiled-matmul?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). Tiling and shared memory come up often in [CUDA interview questions](https://www.tensortonic.com/guides/cuda-interview-questions?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

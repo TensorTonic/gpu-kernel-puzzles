@@ -42,4 +42,4 @@ Reuse the row and column computation from the transpose puzzle. If only the 1 x 
 
 ## Next
 
-The same kernel is timed on real GPUs at [Matrix multiplication on TensorTonic](https://www.tensortonic.com/problems/matrix-multiplication). The operation itself is explained in [Matrix multiplication](https://www.tensortonic.com/ml-math/linear-algebra/matrix-multiplication).
+The same kernel is timed on real GPUs at [Matrix multiplication on TensorTonic](https://www.tensortonic.com/problems/matrix-multiplication?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). The operation itself is explained in [Matrix multiplication](https://www.tensortonic.com/ml-math/linear-algebra/matrix-multiplication?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

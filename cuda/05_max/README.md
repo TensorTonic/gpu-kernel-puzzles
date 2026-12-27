@@ -45,4 +45,4 @@ Ask what the padding threads should hold when every real value is below zero. Ne
 
 ## Next
 
-The same kernel is timed on real GPUs at [Max of an array on TensorTonic](https://www.tensortonic.com/problems/max-of-array). More reductions to practice on are listed in [CUDA practice problems](https://www.tensortonic.com/guides/cuda-practice-problems).
+The same kernel is timed on real GPUs at [Max of an array on TensorTonic](https://www.tensortonic.com/problems/max-of-array?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). More reductions to practice on are listed in [CUDA practice problems](https://www.tensortonic.com/guides/cuda-practice-problems?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

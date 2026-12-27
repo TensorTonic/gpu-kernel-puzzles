@@ -43,4 +43,4 @@ Work in three passes over the row. The first pass finds the max, the second sums
 
 ## Next
 
-The same kernel is timed on real GPUs at [Row-wise softmax on TensorTonic](https://www.tensortonic.com/problems/softmax). Stable softmax is a frequent topic in [CUDA interview questions](https://www.tensortonic.com/guides/cuda-interview-questions).
+The same kernel is timed on real GPUs at [Row-wise softmax on TensorTonic](https://www.tensortonic.com/problems/softmax?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). Stable softmax is a frequent topic in [CUDA interview questions](https://www.tensortonic.com/guides/cuda-interview-questions?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

@@ -40,4 +40,4 @@ The starter already computes the index and does the addition. Look at what happe
 
 ## Next
 
-The same kernel is timed on real GPUs at [Vector addition on TensorTonic](https://www.tensortonic.com/problems/vector-addition). For a wider map of what to study after this, read [How to learn CUDA](https://www.tensortonic.com/guides/how-to-learn-cuda).
+The same kernel is timed on real GPUs at [Vector addition on TensorTonic](https://www.tensortonic.com/problems/vector-addition?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). For a wider map of what to study after this, read [How to learn CUDA](https://www.tensortonic.com/guides/how-to-learn-cuda?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

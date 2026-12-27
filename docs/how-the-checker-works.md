@@ -57,4 +57,4 @@ CUDA threads that never synchronize run one after another here. A data race, suc
 
 Floating point results can differ slightly between a CPU and a GPU, which is why comparisons use a tolerance.
 
-To see timings, races and real memory behavior, run the same kernel on [TensorTonic](https://www.tensortonic.com/study-plans/cuda-basics), where every puzzle in this repository exists as a problem that executes on GPU hardware.
+To see timings, races and real memory behavior, run the same kernel on [TensorTonic](https://www.tensortonic.com/study-plans/cuda-basics?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where every puzzle in this repository exists as a problem that executes on GPU hardware.

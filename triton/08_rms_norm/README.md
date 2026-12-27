@@ -41,4 +41,4 @@ If only the cases where `cols` is not a power of two fail, check what the mean i
 `python3 check.py triton 08`
 
 ## Next
-The same kernel is on TensorTonic as [RMSNorm Forward in Triton](https://www.tensortonic.com/problems/triton-rmsnorm), where it is timed on real GPUs. The other normalization kernels are collected in the [Triton Kernels](https://www.tensortonic.com/study-plans/triton-basics) study plan.
+The same kernel is on TensorTonic as [RMSNorm Forward in Triton](https://www.tensortonic.com/problems/triton-rmsnorm?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. The other normalization kernels are collected in the [Triton Kernels](https://www.tensortonic.com/study-plans/triton-basics?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) study plan.

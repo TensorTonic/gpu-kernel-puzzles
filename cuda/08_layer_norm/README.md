@@ -44,4 +44,4 @@ Write a small `__device__` helper that reduces one value per thread to a block t
 
 ## Next
 
-The same kernel is timed on real GPUs at [Layer normalization on TensorTonic](https://www.tensortonic.com/problems/layer-norm). The [CUDA basics study plan](https://www.tensortonic.com/study-plans/cuda-basics) places it next to the other normalization kernels.
+The same kernel is timed on real GPUs at [Layer normalization on TensorTonic](https://www.tensortonic.com/problems/layer-norm?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). The [CUDA basics study plan](https://www.tensortonic.com/study-plans/cuda-basics?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) places it next to the other normalization kernels.

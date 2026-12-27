@@ -37,4 +37,4 @@ Load the padded lanes as negative infinity. Their exponential is then exactly 0,
 `python3 check.py triton 07`
 
 ## Next
-The same kernel is on TensorTonic as [Fused Row-Wise Softmax in Triton](https://www.tensortonic.com/problems/triton-fused-softmax), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton) covers the row-per-program pattern.
+The same kernel is on TensorTonic as [Fused Row-Wise Softmax in Triton](https://www.tensortonic.com/problems/triton-fused-softmax?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) covers the row-per-program pattern.

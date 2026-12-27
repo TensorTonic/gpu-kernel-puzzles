@@ -39,4 +39,4 @@ With the running maximum starting at negative infinity and the running sum at 0,
 `python3 check.py triton 11`
 
 ## Next
-The same kernel is on TensorTonic as [Online Softmax Kernel in Triton](https://www.tensortonic.com/problems/triton-online-softmax), where it is timed on real GPUs. [FlashAttention Explained: Tiling and Memory](https://www.tensortonic.com/llm-internals/flash-attention) shows where this update is used.
+The same kernel is on TensorTonic as [Online Softmax Kernel in Triton](https://www.tensortonic.com/problems/triton-online-softmax?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. [FlashAttention Explained: Tiling and Memory](https://www.tensortonic.com/llm-internals/flash-attention?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) shows where this update is used.

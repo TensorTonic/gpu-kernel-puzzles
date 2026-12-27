@@ -47,4 +47,4 @@ Start with a stride of half the block size. Every thread whose index is below th
 
 ## Next
 
-The same kernel is timed on real GPUs at [Sum of an array on TensorTonic](https://www.tensortonic.com/problems/sum-of-array). Reductions are a regular topic in [CUDA interview questions](https://www.tensortonic.com/guides/cuda-interview-questions).
+The same kernel is timed on real GPUs at [Sum of an array on TensorTonic](https://www.tensortonic.com/problems/sum-of-array?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). Reductions are a regular topic in [CUDA interview questions](https://www.tensortonic.com/guides/cuda-interview-questions?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

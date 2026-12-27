@@ -47,4 +47,4 @@ This is the sum puzzle with a different value loaded into the cache. If n = 1024
 
 ## Next
 
-The same kernel is timed on real GPUs at [Multi-block dot product on TensorTonic](https://www.tensortonic.com/problems/cuda-dot-product). The math behind the operation is covered in [Dot product and norms](https://www.tensortonic.com/ml-math/linear-algebra/dot-norm).
+The same kernel is timed on real GPUs at [Multi-block dot product on TensorTonic](https://www.tensortonic.com/problems/cuda-dot-product?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). The math behind the operation is covered in [Dot product and norms](https://www.tensortonic.com/ml-math/linear-algebra/dot-norm?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

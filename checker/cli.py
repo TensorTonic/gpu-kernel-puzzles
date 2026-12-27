@@ -90,7 +90,7 @@ def report(kind, name, result):
     good = sum(c["passed"] for c in result["cases"])
     print(f"  {good} of {len(result['cases'])} cases passed")
     if passed(result):
-        print(f"  Now time it on a real GPU: {meta.SITE}")
+        print(f"  Now time it on a real GPU: {meta.SITE}?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles")
 
 
 def overview(kinds, solutions):

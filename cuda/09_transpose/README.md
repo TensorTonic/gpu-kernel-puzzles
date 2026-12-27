@@ -43,4 +43,4 @@ Write down the flat index of `a[r][c]` and of `out[c][r]` on paper for a 2 by 3 
 
 ## Next
 
-The same kernel is timed on real GPUs at [Matrix transpose on TensorTonic](https://www.tensortonic.com/problems/cuda-matrix-transpose). The guide [How to learn CUDA](https://www.tensortonic.com/guides/how-to-learn-cuda) explains where 2D indexing fits in the larger path.
+The same kernel is timed on real GPUs at [Matrix transpose on TensorTonic](https://www.tensortonic.com/problems/cuda-matrix-transpose?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). The guide [How to learn CUDA](https://www.tensortonic.com/guides/how-to-learn-cuda?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) explains where 2D indexing fits in the larger path.

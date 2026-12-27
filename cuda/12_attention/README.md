@@ -45,4 +45,4 @@ Get the three stages working one at a time. With n = 4 the score matrix has only
 
 ## Next
 
-The same kernel is timed on real GPUs at [Scaled dot-product attention on TensorTonic](https://www.tensortonic.com/problems/scaled-dot-product-attention). The math is walked through in [The attention mechanism](https://www.tensortonic.com/llm-internals/attention-mechanism).
+The same kernel is timed on real GPUs at [Scaled dot-product attention on TensorTonic](https://www.tensortonic.com/problems/scaled-dot-product-attention?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). The math is walked through in [The attention mechanism](https://www.tensortonic.com/llm-internals/attention-mechanism?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

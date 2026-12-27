@@ -41,4 +41,4 @@ A conditional expression or `fmaxf` gives the result in one line. The bounds tes
 
 ## Next
 
-The same kernel is timed on real GPUs at [ReLU on TensorTonic](https://www.tensortonic.com/problems/relu). The [CUDA basics study plan](https://www.tensortonic.com/study-plans/cuda-basics) lists the elementwise kernels that follow this one.
+The same kernel is timed on real GPUs at [ReLU on TensorTonic](https://www.tensortonic.com/problems/relu?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). The [CUDA basics study plan](https://www.tensortonic.com/study-plans/cuda-basics?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) lists the elementwise kernels that follow this one.

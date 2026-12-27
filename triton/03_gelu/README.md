@@ -35,4 +35,4 @@ Write the constant `0.7071067811865476` for `1 / sqrt(2)` and multiply `x` by it
 `python3 check.py triton 03`
 
 ## Next
-The same kernel is on TensorTonic as [GELU in Triton](https://www.tensortonic.com/problems/triton-gelu), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton) shows how elementwise kernels like this one are put together.
+The same kernel is on TensorTonic as [GELU in Triton](https://www.tensortonic.com/problems/triton-gelu?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) shows how elementwise kernels like this one are put together.

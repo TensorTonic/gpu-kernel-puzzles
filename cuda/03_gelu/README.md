@@ -38,4 +38,4 @@ Dividing by the square root of two is the same as multiplying by 0.70710678. One
 
 ## Next
 
-The same kernel is timed on real GPUs at [Exact GELU on TensorTonic](https://www.tensortonic.com/problems/cuda-gelu). More kernels of this kind are collected in [CUDA practice problems](https://www.tensortonic.com/guides/cuda-practice-problems).
+The same kernel is timed on real GPUs at [Exact GELU on TensorTonic](https://www.tensortonic.com/problems/cuda-gelu?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles). More kernels of this kind are collected in [CUDA practice problems](https://www.tensortonic.com/guides/cuda-practice-problems?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

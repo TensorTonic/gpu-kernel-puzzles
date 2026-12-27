@@ -37,4 +37,4 @@ Build each 2D mask from two 1D comparisons joined with `&`, for example `(offs_m
 `python3 check.py triton 09`
 
 ## Next
-The same kernel is on TensorTonic as [Tiled Matrix Multiplication in Triton](https://www.tensortonic.com/problems/triton-matmul), where it is timed on real GPUs. [Matrix Multiplication for Deep Learning](https://www.tensortonic.com/ml-math/linear-algebra/matrix-multiplication) explains the product this kernel computes.
+The same kernel is on TensorTonic as [Tiled Matrix Multiplication in Triton](https://www.tensortonic.com/problems/triton-matmul?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. [Matrix Multiplication for Deep Learning](https://www.tensortonic.com/ml-math/linear-algebra/matrix-multiplication?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) explains the product this kernel computes.

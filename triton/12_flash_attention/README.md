@@ -43,4 +43,4 @@ Round the feature block up with `triton.next_power_of_2(d)` and keep it at 16 or
 `python3 check.py triton 12`
 
 ## Next
-The same kernel is on TensorTonic as [FlashAttention Forward Kernel in Triton](https://www.tensortonic.com/problems/triton-flash-attention-fwd), where it is timed on real GPUs. [FlashAttention Explained: Tiling and Memory](https://www.tensortonic.com/llm-internals/flash-attention) explains the algorithm and why it saves memory.
+The same kernel is on TensorTonic as [FlashAttention Forward Kernel in Triton](https://www.tensortonic.com/problems/triton-flash-attention-fwd?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. [FlashAttention Explained: Tiling and Memory](https://www.tensortonic.com/llm-internals/flash-attention?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) explains the algorithm and why it saves memory.

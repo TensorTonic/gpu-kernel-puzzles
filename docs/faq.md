@@ -38,4 +38,4 @@ Do vector addition in both languages, then the CUDA sum and the Triton softmax. 
 
 ## Where do I go after the 24 puzzles?
 
-[all-kernel-topics.md](all-kernel-topics.md) lists 49 kernel topics with links, and the [CUDA Kernels](https://www.tensortonic.com/study-plans/cuda-basics) and [Triton Kernels](https://www.tensortonic.com/study-plans/triton-basics) study plans put them in order.
+[all-kernel-topics.md](all-kernel-topics.md) lists 49 kernel topics with links, and the [CUDA Kernels](https://www.tensortonic.com/study-plans/cuda-basics?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) and [Triton Kernels](https://www.tensortonic.com/study-plans/triton-basics?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) study plans put them in order.

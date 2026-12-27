@@ -1,6 +1,6 @@
 # CUDA cheat sheet for the puzzles
 
-This page covers the CUDA syntax the puzzles use. The guide on [how to learn CUDA](https://www.tensortonic.com/guides/how-to-learn-cuda) explains the ideas behind it.
+This page covers the CUDA syntax the puzzles use. The guide on [how to learn CUDA](https://www.tensortonic.com/guides/how-to-learn-cuda?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) explains the ideas behind it.
 
 ## The shape of a solution
 
@@ -70,4 +70,4 @@ for (int stride = blockDim.x / 2; stride > 0; stride /= 2) {
 
 Use the single precision functions: `expf`, `logf`, `sqrtf`, `erff`, `tanhf`, `fabsf`, `fmaxf` and `fminf`.
 
-More practice in a set order is in the [CUDA Kernels study plan](https://www.tensortonic.com/study-plans/cuda-basics), and common interview questions are in the [CUDA interview questions guide](https://www.tensortonic.com/guides/cuda-interview-questions).
+More practice in a set order is in the [CUDA Kernels study plan](https://www.tensortonic.com/study-plans/cuda-basics?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), and common interview questions are in the [CUDA interview questions guide](https://www.tensortonic.com/guides/cuda-interview-questions?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles).

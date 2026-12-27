@@ -36,4 +36,4 @@ The body needs four lines after the offsets. They build the mask, load the block
 `python3 check.py triton 02`
 
 ## Next
-The same kernel is on TensorTonic as [ReLU in Triton](https://www.tensortonic.com/problems/triton-relu), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton) covers the elementwise pattern used here.
+The same kernel is on TensorTonic as [ReLU in Triton](https://www.tensortonic.com/problems/triton-relu?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) covers the elementwise pattern used here.

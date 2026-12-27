@@ -36,4 +36,4 @@ The starter computes `mask` and then never uses it. Check which three calls need
 `python3 check.py triton 01`
 
 ## Next
-The same kernel is on TensorTonic as [Vector Addition in Triton](https://www.tensortonic.com/problems/triton-vector-addition), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton) walks through this kernel line by line.
+The same kernel is on TensorTonic as [Vector Addition in Triton](https://www.tensortonic.com/problems/triton-vector-addition?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles), where it is timed on real GPUs. [How to Learn Triton](https://www.tensortonic.com/guides/how-to-learn-triton?utm_source=github&utm_medium=official&utm_campaign=gpu-kernel-puzzles) walks through this kernel line by line.
